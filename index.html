@@ -1,448 +1,490 @@
-<!DOCTYPE html>
-
-<html class="dark" lang="zh-CN"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>李文浩 | AI PM</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "secondary": "#ccdff6",
-                        "on-error": "#450900",
-                        "on-tertiary-fixed-variant": "#005c64",
-                        "on-tertiary-fixed": "#003d42",
-                        "on-surface": "#ffffff",
-                        "on-secondary-fixed": "#2b3d4f",
-                        "primary-fixed-dim": "#00ec3b",
-                        "on-tertiary-container": "#005159",
-                        "on-background": "#ffffff",
-                        "secondary-dim": "#bed1e7",
-                        "error-container": "#b92902",
-                        "surface-container-high": "#20201f",
-                        "error": "#ff7351",
-                        "surface-dim": "#0e0e0e",
-                        "inverse-surface": "#fcf9f8",
-                        "surface-variant": "#262626",
-                        "on-primary": "#006413",
-                        "surface": "#0e0e0e",
-                        "tertiary-fixed": "#0eeafd",
-                        "surface-bright": "#2c2c2c",
-                        "surface-tint": "#9cff93",
-                        "on-surface-variant": "#adaaaa",
-                        "primary-container": "#00fc40",
-                        "primary": "#9cff93",
-                        "surface-container-highest": "#262626",
-                        "on-primary-container": "#005a10",
-                        "inverse-on-surface": "#565555",
-                        "on-primary-fixed-variant": "#006513",
-                        "on-error-container": "#ffd2c8",
-                        "primary-dim": "#00ec3b",
-                        "on-primary-fixed": "#00440a",
-                        "surface-container-lowest": "#000000",
-                        "tertiary-fixed-dim": "#00dbec",
-                        "tertiary-dim": "#00dbec",
-                        "surface-container": "#1a1a1a",
-                        "surface-container-low": "#131313",
-                        "background": "#0e0e0e",
-                        "on-tertiary": "#005b63",
-                        "error-dim": "#d53d18",
-                        "secondary-fixed": "#ccdff6",
-                        "primary-fixed": "#00fc40",
-                        "on-secondary-fixed-variant": "#485a6d",
-                        "inverse-primary": "#006f16",
-                        "secondary-container": "#36485b",
-                        "tertiary": "#8af2ff",
-                        "on-secondary": "#3e5063",
-                        "tertiary-container": "#0eeafd",
-                        "secondary-fixed-dim": "#bed1e7",
-                        "outline": "#767575",
-                        "on-secondary-container": "#bfd2e9",
-                        "outline-variant": "#484847"
-                    },
-                    fontFamily: {
-                        "headline": ["Space Grotesk"],
-                        "body": ["Inter"],
-                        "label": ["Inter"]
-                    },
-                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
-                },
-            },
-        }
-    </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .bento-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            grid-auto-rows: 240px;
-            gap: 1.5rem;
-        }
-        .glass-card {
-            background: rgba(38, 38, 38, 0.4);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(156, 255, 147, 0.1);
-        }
-        .ghost-border {
-            border: 1px solid rgba(72, 72, 71, 0.2);
-        }
-        .scanline {
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #9cff93, transparent);
-            width: 100%;
-        }
-        #lightbox-img-wrapper {
-            transform: scale(0.9);
-            opacity: 0;
-        }
-        .carousel-img {
-            transition: transform 0.7s ease-out, opacity 0.5s ease-out !important;
-        }
-        .carousel-img:hover {
-            transform: scale(1.05) !important;
-        }
-    </style>
-</head>
-<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary">
-<nav class="fixed top-0 w-full z-50 bg-[#0e0e0e]/80 backdrop-blur-md border-b border-[#262626]/20">
-<div class="flex justify-center items-center px-8 py-4 max-w-7xl mx-auto font-['Space_Grotesk'] tracking-tight">
-<div class="text-xl font-bold tracking-tighter text-[#9cff93]">李文浩 | AI PM</div>
-</div>
-</nav>
-<main class="max-w-7xl mx-auto pt-32 pb-20 px-8">
-<div class="grid grid-cols-1 md:grid-cols-4 gap-6 auto-rows-[240px]">
-<div class="md:col-span-3 md:row-span-2 bg-surface-container-low rounded-xl p-12 flex flex-col justify-center relative overflow-hidden group">
-<div class="absolute inset-0 opacity-5 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
-<div class="relative z-10">
-<span class="inline-block px-3 py-1 mb-6 rounded-full bg-secondary-container text-on-secondary-container text-[10px] tracking-widest font-label font-bold uppercase">System Active v2.4</span>
-<h1 class="text-6xl md:text-8xl font-headline font-bold leading-tight tracking-tighter mb-8">
-                        数据驱动<span class="text-primary italic">身体</span><br/>
-                        AI 赋能<span class="text-primary">大脑</span>
-</h1>
-<p class="text-on-surface-variant text-xl max-w-xl leading-relaxed">
-                        作为一名深耕 AI 领域的产品经理与健身狂热者，我致力于将算法的精确性与人类生理的极限潜能相结合。
-                    </p>
-</div>
-<div class="absolute bottom-0 right-0 p-8 opacity-20 group-hover:opacity-100 transition-opacity duration-500">
-<span class="material-symbols-outlined text-9xl text-primary" data-icon="neurology">neurology</span>
-</div>
-</div>
-<div class="md:col-span-1 md:row-span-2 bg-surface-container-highest rounded-xl p-8 flex flex-col justify-between border border-outline-variant/10 group overflow-hidden">
-<div class="relative">
-<div class="flex justify-between items-start mb-4">
-<span class="material-symbols-outlined text-primary text-4xl" data-icon="picture_as_pdf">picture_as_pdf</span>
-<span class="text-[10px] text-on-surface-variant font-label uppercase tracking-widest">Featured Project</span>
-</div>
-<h3 class="text-3xl font-headline font-bold text-white mb-2 leading-tight">李文浩的个人作品集</h3>
-<p class="text-on-surface-variant text-sm">过往作品</p>
-</div>
-<div class="h-64 w-full mt-4 bg-surface-container-low rounded-lg relative overflow-hidden">
-<div id="portfolio-carousel" class="relative w-full h-full cursor-pointer" onclick="openLightbox(currentSlide)">
-<img class="carousel-img absolute inset-0 w-full h-full object-cover transition-opacity duration-500" style="transform: scale(1.25); object-position: center top;" src="portfolio-01.png" alt="Portfolio 1"/>
-<img class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" style="transform: scale(1.25); object-position: center top;" src="portfolio-02.png" alt="Portfolio 2"/>
-<img class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" style="transform: scale(1.25); object-position: center top;" src="portfolio-03.png" alt="Portfolio 3"/>
-<img class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" style="transform: scale(1.25); object-position: center top;" src="portfolio-04.png" alt="Portfolio 4"/>
-<img class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" src="portfolio-05.png" alt="Portfolio 5"/>
-<img class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" src="portfolio-06.png" alt="Portfolio 6"/>
-<img class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" src="portfolio-07.png" alt="Portfolio 7"/>
-<img class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" src="portfolio-08.jpg" alt="Portfolio 8"/>
-<img class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" src="portfolio-09.jpg" alt="Portfolio 9"/>
-<img class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" src="portfolio-10.jpg" alt="Portfolio 10"/>
-<img class="carousel-img absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500" src="portfolio-11.jpg" alt="Portfolio 11"/>
-<div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
-<div class="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-<button onclick="event.stopPropagation(); prevSlide()" class="w-8 h-8 rounded-full bg-black/50 hover:bg-black/70 flex items-center justify-center text-white transition-colors">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-</button>
-<div class="flex gap-1">
-<span class="carousel-dot w-2 h-2 rounded-full bg-primary"></span>
-<span class="carousel-dot w-2 h-2 rounded-full bg-white/30"></span>
-<span class="carousel-dot w-2 h-2 rounded-full bg-white/30"></span>
-<span class="carousel-dot w-2 h-2 rounded-full bg-white/30"></span>
-<span class="carousel-dot w-2 h-2 rounded-full bg-white/30"></span>
-<span class="carousel-dot w-2 h-2 rounded-full bg-white/30"></span>
-<span class="carousel-dot w-2 h-2 rounded-full bg-white/30"></span>
-<span class="carousel-dot w-2 h-2 rounded-full bg-white/30"></span>
-<span class="carousel-dot w-2 h-2 rounded-full bg-white/30"></span>
-<span class="carousel-dot w-2 h-2 rounded-full bg-white/30"></span>
-<span class="carousel-dot w-2 h-2 rounded-full bg-white/30"></span>
-</div>
-<button onclick="event.stopPropagation(); nextSlide()" class="w-8 h-8 rounded-full bg-black/50 hover:bg-black/70 flex items-center justify-center text-white transition-colors">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-</button>
-</div>
-</div>
-</div>
-</div>
-<div class="md:col-span-2 md:row-span-1 bg-surface-container-low rounded-xl p-6 flex flex-col justify-between relative overflow-hidden group/about">
-<div class="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-[#9cff93] via-[#9cff93]/50 to-transparent group-hover/about:h-full group-hover/about:bg-[#9cff93]/5 transition-all duration-500"></div>
-<div class="relative z-10">
-<div class="flex items-center gap-3 mb-4">
-<span class="text-[10px] font-label font-black tracking-[0.3em] uppercase text-[#9cff93]">About</span>
-<div class="h-px flex-1 bg-gradient-to-r from-[#9cff93]/50 to-transparent"></div>
-</div>
-<h3 class="text-xl font-headline font-bold text-white mb-1">关于我</h3>
-<p class="text-on-surface-variant text-xs leading-relaxed max-w-md">探索更多内容与项目</p>
-</div>
-<div class="flex flex-wrap gap-2 relative z-10 mt-3">
-<a class="flex items-center gap-2 px-3 py-2 bg-surface-container-highest rounded-lg border border-[#262626] hover:border-[#9cff93]/40 hover:bg-surface-container-high hover:shadow-[0_0_10px_rgba(156,255,147,0.1)] transition-all duration-300 group/link" href="https://www.douyin.com/user/self?from_tab_name=main" target="_blank" rel="noopener">
-<span class="material-symbols-outlined text-on-surface-variant text-lg group-hover/link:text-[#9cff93] transition-colors" data-icon="music_video">music_video</span>
-<span class="font-medium text-xs text-on-surface-variant group-hover/link:text-white transition-colors">抖音</span>
-</a>
-<a class="flex items-center gap-2 px-3 py-2 bg-surface-container-highest rounded-lg border border-[#262626] hover:border-[#9cff93]/40 hover:bg-surface-container-high hover:shadow-[0_0_10px_rgba(156,255,147,0.1)] transition-all duration-300 group/link" href="https://github.com/orgs/think2do/repositories" target="_blank" rel="noopener">
-<span class="material-symbols-outlined text-on-surface-variant text-lg group-hover/link:text-[#9cff93] transition-colors" data-icon="code">code</span>
-<span class="font-medium text-xs text-on-surface-variant group-hover/link:text-white transition-colors">GitHub</span>
-</a>
-<a class="flex items-center gap-2 px-3 py-2 bg-surface-container-highest rounded-lg border border-[#262626] hover:border-[#9cff93]/40 hover:bg-surface-container-high hover:shadow-[0_0_10px_rgba(156,255,147,0.1)] transition-all duration-300 group/link" href="https://www.woshipm.com/u/1674634" target="_blank" rel="noopener">
-<span class="material-symbols-outlined text-on-surface-variant text-lg group-hover/link:text-[#9cff93] transition-colors" data-icon="article">article</span>
-<span class="font-medium text-xs text-on-surface-variant group-hover/link:text-white transition-colors">人人都是产品经理</span>
-</a>
-<a class="flex items-center gap-2 px-3 py-2 bg-surface-container-highest rounded-lg border border-[#262626] hover:border-[#9cff93]/40 hover:bg-surface-container-high hover:shadow-[0_0_10px_rgba(156,255,147,0.1)] transition-all duration-300 group/link" href="https://www.producthunt.com/@liwehao" target="_blank" rel="noopener">
-<span class="material-symbols-outlined text-on-surface-variant text-lg group-hover/link:text-[#9cff93] transition-colors" data-icon="rocket_launch">rocket_launch</span>
-<span class="font-medium text-xs text-on-surface-variant group-hover/link:text-white transition-colors">Product Hunt</span>
-</a>
-<a class="flex items-center gap-2 px-3 py-2 bg-surface-container-highest rounded-lg border border-[#262626] hover:border-[#9cff93]/40 hover:bg-surface-container-high hover:shadow-[0_0_10px_rgba(156,255,147,0.1)] transition-all duration-300 group/link" href="index app.html" target="_blank">
-<span class="material-symbols-outlined text-on-surface-variant text-lg group-hover/link:text-[#9cff93] transition-colors" data-icon="web">web</span>
-<span class="font-medium text-xs text-on-surface-variant group-hover/link:text-white transition-colors">网页版demo</span>
-</a>
-<a class="flex items-center gap-2 px-3 py-2 bg-surface-container-highest rounded-lg border border-[#262626] hover:border-[#9cff93]/40 hover:bg-surface-container-high hover:shadow-[0_0_10px_rgba(156,255,147,0.1)] transition-all duration-300 group/link" href="aigc-demo.html" target="_blank">
-<span class="material-symbols-outlined text-on-surface-variant text-lg group-hover/link:text-[#9cff93] transition-colors" data-icon="smart_toy">smart_toy</span>
-<span class="font-medium text-xs text-on-surface-variant group-hover/link:text-white transition-colors">AIGC Demo</span>
-</a>
-</div>
-</div>
-<div class="md:col-span-2 md:row-span-1 bg-primary text-on-primary rounded-xl p-8 flex flex-col justify-between group relative overflow-hidden">
-<div class="absolute inset-0 bg-gradient-to-br from-primary via-primary to-primary-container opacity-90 transition-transform group-hover:scale-105 duration-700"></div>
-<div class="relative z-10">
-<h4 class="text-xl font-bold font-headline mb-1">即刻联络</h4>
-<p class="text-on-primary/80 text-sm">构建下一个改变范式的 AI 硬件或软件。</p>
-</div>
-<div class="relative z-10 flex flex-col md:flex-row gap-4">
-<div class="flex items-center gap-4 bg-on-primary/10 backdrop-blur-sm px-6 py-4 rounded-xl flex-1 group/item transition-all cursor-pointer hover:bg-on-primary/20" onclick="copyEmail()">
-<span class="material-symbols-outlined" data-icon="mail">mail</span>
-<span class="font-bold">Liwenhaopr@proton.me</span>
-</div>
-<div id="copy-toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-[#9cff93] text-[#0e0e0e] px-6 py-3 rounded-xl font-bold opacity-0 transition-opacity duration-300 pointer-events-none z-[200]">已复制到剪贴板</div>
-<div class="flex items-center gap-4 bg-on-primary/10 backdrop-blur-sm px-6 py-4 rounded-xl flex-1 group/item transition-all cursor-pointer hover:bg-on-primary/20" onclick="openWechatPopup()">
-<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span>
-<span class="font-bold">WeChat</span>
-</div>
-<div id="wechat-popup" class="fixed inset-0 bg-black/80 z-[100] hidden items-center justify-center" onclick="closeWechatPopup()">
-<div class="bg-white rounded-2xl p-6 max-w-sm w-full mx-4" onclick="event.stopPropagation()">
-<img class="w-full rounded-lg" src="wechat-qr.jpg" alt="WeChat QR Code"/>
-<div class="text-center mt-4">
-<p class="font-bold text-black text-lg">扫码添加我的微信</p>
-<p class="text-gray-500 text-sm mt-1">期待与你有更多交流与合作</p>
-</div>
-<button onclick="closeWechatPopup()" class="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center text-gray-600">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-<section class="mt-24 grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-t border-[#131313] pt-24">
-<div class="md:col-span-1">
-<span class="text-primary text-[10px] font-label font-black tracking-[0.3em] uppercase block mb-4">Core Principles</span>
-<h2 class="text-4xl font-headline font-bold text-white leading-tight">逻辑与感性的<br/>数字契合</h2>
-</div>
-<div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-12">
-<div>
-<div class="w-12 h-1 rounded-full bg-primary mb-6"></div>
-<h5 class="text-lg font-bold mb-3">AI 决策架构</h5>
-<p class="text-on-surface-variant text-sm leading-relaxed">利用 LLM 重塑用户交互路径，不仅是工具，更是认知的延伸。我的方法论专注于如何将复杂的模型输出转化为直观、可感知的用户价值。</p>
-</div>
-<div>
-<div class="w-12 h-1 rounded-full bg-outline-variant mb-6"></div>
-<h5 class="text-lg font-bold mb-3">生物黑客主义</h5>
-<p class="text-on-surface-variant text-sm leading-relaxed">将健身房的严谨训练逻辑引入产品迭代。每一个功能都经过压力测试，每一像素都追求效率。以终为始，不断超越生理与代码的极限。</p>
-</div>
-</div>
-</section>
-</main>
-<footer class="bg-[#0e0e0e] w-full py-12 px-8 border-t border-[#131313]">
-<div class="flex flex-col md:flex-row justify-between items-center gap-6 max-w-7xl mx-auto font-['Inter'] text-sm leading-relaxed">
-<div class="flex flex-col gap-2">
-<div class="text-lg font-black text-[#9cff93]">李文浩 | AI PM</div>
-<div class="text-[#adaaaa]">© 2024 AI Product Manager &amp; Fitness Enthusiast. 保持进取。</div>
-</div>
-</div>
-<div id="lightbox" class="fixed inset-0 bg-black/95 z-[100] hidden items-center justify-center opacity-0 transition-opacity duration-300" onclick="closeLightbox()">
-<div class="absolute inset-0 flex items-center justify-center p-8" onclick="event.stopPropagation()">
-<div id="lightbox-img-wrapper" class="relative max-w-[90vw] max-h-[90vh] transition-all duration-500 ease-out">
-<img id="lightbox-img" class="max-w-[90vw] max-h-[90vh] object-contain rounded-lg shadow-2xl" src="" alt="Portfolio image"/>
-<div id="lightbox-zoom-indicator" class="absolute inset-0 border-2 border-white/0 rounded-lg transition-all duration-300 pointer-events-none"></div>
-</div>
-</div>
-<button onclick="event.stopPropagation(); lightboxPrev()" class="absolute left-4 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm flex items-center justify-center text-white transition-all duration-300 hover:scale-110 hover:bg-white/30">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-</button>
-<button onclick="event.stopPropagation(); lightboxNext()" class="absolute right-4 top-1/2 -translate-y-1/2 w-14 h-14 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm flex items-center justify-center text-white transition-all duration-300 hover:scale-110 hover:bg-white/30">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-</button>
-<button onclick="closeLightbox()" class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-sm flex items-center justify-center text-white transition-all duration-300 hover:scale-110">
-<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-</button>
-<div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-4">
-<div id="lightbox-progress" class="w-48 h-1 bg-white/20 rounded-full overflow-hidden">
-<div class="h-full bg-[#9cff93] rounded-full transition-all duration-500 ease-out" style="width: 9.09%"></div>
-</div>
-<div class="flex items-center gap-6">
-<span id="lightbox-counter" class="text-white/60 text-sm font-medium">1 / 11</span>
-<div class="flex gap-2">
-<span id="lightbox-hint" class="text-white/30 text-xs">使用 ← → 键切换</span>
-</div>
-</div>
-</div>
-</div>
-</footer>
-<script>
-let currentSlide = 0;
-const totalSlides = 11;
-const carouselImg = document.querySelectorAll('.carousel-img');
-const carouselDot = document.querySelectorAll('.carousel-dot');
-const lightbox = document.getElementById('lightbox');
-const lightboxImg = document.getElementById('lightbox-img');
-const lightboxCounter = document.getElementById('lightbox-counter');
-
-function showSlide(index) {
-    if (index >= totalSlides) currentSlide = 0;
-    else if (index < 0) currentSlide = totalSlides - 1;
-    else currentSlide = index;
-
-    carouselImg.forEach((img, i) => {
-        img.style.opacity = i === currentSlide ? '1' : '0';
-    });
-    carouselDot.forEach((dot, i) => {
-        dot.className = i === currentSlide ? 'w-2 h-2 rounded-full bg-primary' : 'w-2 h-2 rounded-full bg-white/30';
-    });
-}
-
-function nextSlide() { showSlide(currentSlide + 1); }
-function prevSlide() { showSlide(currentSlide - 1); }
-
-function openLightbox(index) {
-    if (!carouselImg[index]) return;
-    currentSlide = index;
-    const imgSrc = carouselImg[index].src;
-    lightboxImg.src = imgSrc;
-    lightboxCounter.textContent = (index + 1) + ' / ' + totalSlides;
-    updateLightboxProgress();
-    lightbox.classList.remove('hidden');
-    lightbox.style.backgroundColor = 'rgba(0,0,0,0.95)';
-    setTimeout(() => {
-        lightbox.classList.remove('opacity-0');
-        lightbox.classList.add('opacity-100');
-    }, 10);
-    document.body.style.overflow = 'hidden';
-    animateLightboxImage();
-}
-
-function updateLightboxProgress() {
-    const progress = ((currentSlide + 1) / totalSlides) * 100;
-    const progressBar = document.querySelector('#lightbox-progress > div');
-    if (progressBar) {
-        progressBar.style.width = progress + '%';
-    }
-}
-
-function animateLightboxImage() {
-    const wrapper = document.getElementById('lightbox-img-wrapper');
-    const indicator = document.getElementById('lightbox-zoom-indicator');
-    wrapper.style.transform = 'scale(0.9)';
-    wrapper.style.opacity = '0';
-    indicator.style.borderColor = 'rgba(255,255,255,0.5)';
-    setTimeout(() => {
-        wrapper.style.transform = 'scale(1)';
-        wrapper.style.opacity = '1';
-        setTimeout(() => {
-            indicator.style.borderColor = 'rgba(255,255,255,0)';
-        }, 300);
-    }, 100);
-}
-
-function openWechatPopup() {
-    document.getElementById('wechat-popup').classList.remove('hidden');
-    document.getElementById('wechat-popup').classList.add('flex');
-    document.body.style.overflow = 'hidden';
-}
-
-function closeWechatPopup() {
-    document.getElementById('wechat-popup').classList.add('hidden');
-    document.getElementById('wechat-popup').classList.remove('flex');
-    document.body.style.overflow = '';
-}
-
-function copyEmail() {
-    navigator.clipboard.writeText('Liwenhaopr@proton.me');
-    const toast = document.getElementById('copy-toast');
-    toast.style.opacity = '1';
-    setTimeout(() => { toast.style.opacity = '0'; }, 2000);
-}
-
-function closeLightbox() {
-    lightbox.classList.remove('opacity-100');
-    lightbox.classList.add('opacity-0');
-    setTimeout(() => {
-        lightbox.classList.add('hidden');
-        lightbox.classList.remove('flex');
-        document.body.style.overflow = '';
-    }, 300);
-}
-
-function lightboxNext() {
-    currentSlide = (currentSlide + 1) % totalSlides;
-    lightboxImg.src = carouselImg[currentSlide].src;
-    lightboxCounter.textContent = (currentSlide + 1) + ' / ' + totalSlides;
-    updateLightboxProgress();
-    animateLightboxImage();
-}
-function lightboxPrev() {
-    currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
-    lightboxImg.src = carouselImg[currentSlide].src;
-    lightboxCounter.textContent = (currentSlide + 1) + ' / ' + totalSlides;
-    updateLightboxProgress();
-    animateLightboxImage();
-}
-
-// Keyboard navigation
-document.addEventListener('keydown', (e) => {
-    if (!lightbox || lightbox.classList.contains('hidden')) return;
-    if (e.key === 'ArrowRight') lightboxNext();
-    if (e.key === 'ArrowLeft') lightboxPrev();
-    if (e.key === 'Escape') closeLightbox();
-});
-
-// Auto play
-let autoPlay = setInterval(nextSlide, 4000);
-
-// Resume auto play when lightbox closes
-const observer = new MutationObserver(() => {
-    if (!lightbox.classList.contains('hidden')) {
-        clearInterval(autoPlay);
-    } else {
-        clearInterval(autoPlay);
-        autoPlay = setInterval(nextSlide, 4000);
-    }
-});
-observer.observe(lightbox, { attributes: true, attributeFilter: ['class'] });
-
-// Dot click navigation
-carouselDot.forEach((dot, i) => {
-    dot.style.cursor = 'pointer';
-    dot.addEventListener('click', (e) => {
-        e.stopPropagation();
-        showSlide(i);
-    });
-});
-</script>
-</body></html>
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="李文浩，深圳 AI 产品经理。企业级大模型 API 网关、唯元剧创、剧本评估、WorkBuddy 技能与历史作品。"
+    />
+    <title>李文浩的个人网站 | AI 产品经理</title>
+    <link rel="stylesheet" href="portfolio.css" />
+  </head>
+  <body>
+    <div>
+      <header>
+        <a href="#top" aria-label="Wenhao Li"
+          ><svg
+            viewBox="0 0 170 56"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M5 16Q8 12 12 13C15 14 5 51 10 49S31 10 32 16S22 45 26 44S63 -1 59 5Q55 6 52 10M39 36C48 35 56 25 50 26S34 42 47 40Q54 39 61 27L56 39Q76 15 69 30C58 52 84 23 96 6C93 3 75 29 74 37C91 17 80 36 86 35C93 35 95 20 104 24C98 20 85 43 99 31L105 24C94 46 118 20 114 23C105 26 105 40 116 31Q120 27 116 24Q119 28 129 23M127 38C134 36 164 -2 149 6Q138 14 130 36Q138 30 158 41M150 25C137 43 156 30 164 23M155 16l2 -2"
+            />
+            <path stroke-width="1.4" d="M37 49Q82 38 137 41" /></svg
+        ></a>
+        <nav>
+          <a href="#gateway">网关</a><a href="#build">漫剧</a
+          ><a href="#skills">技能</a><a href="#growth">增长</a
+          ><a href="#archive">作品集</a><a href="#me">关于我</a
+          ><button onclick="resume()">简历</button>
+        </nav>
+      </header>
+      <main>
+        <section id="top">
+          <div>
+            <h1>
+              我是<span
+                >李文浩<svg
+                  viewBox="0 0 220 12"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                >
+                  <path d="M3 9 Q70 -1 215 5" stroke-width="4" />
+                  <path d="M28 10Q128 3 203 9" stroke-width="1.6" /></svg></span
+              >，<br />在深圳做 AI 产品。
+            </h1>
+            <p class="bio">
+              我在唯元智创主导企业级大模型 API 网关从 0 到 1
+              的产品设计，也和三位研发一起为短剧团队做剧本评估和视频创作工具。
+            </p>
+            <div class="actions">
+              <a class="mail" href="#gateway">查看项目</a
+              ><button class="link" onclick="resume()">查看简历</button
+              ><a class="actiongit" href="https://github.com/HAOZI688"
+                >GitHub ↗</a
+              >
+            </div>
+          </div>
+          <button
+            class="photos"
+            aria-label="交换两张照片的前后位置"
+            aria-pressed="false"
+            onclick="
+              this.setAttribute('aria-pressed', this.classList.toggle('back'))
+            "
+          >
+            <span class="snap a"></span><span class="snap b"></span
+            ><svg
+              class="scribble"
+              viewBox="0 0 133 55"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M5 43C44 50 92 18 69 11C42 5 70 65 125 8M106 13L126 6L122 26"
+              />
+            </svg>
+          </button>
+        </section>
+        <section id="gateway">
+          <h2>企业级大模型 API 网关</h2>
+          <p class="lead">
+            企业接入多个模型后，开发要知道哪个能用，财务要知道钱花在了哪里。在 Token 平台，我把权限、渠道定价和账单串在了一起。你可以用下面的客服项目试算一笔费用。
+          </p>
+          <div class="desk">
+            <div class="rail">
+              <h3>一笔调用的账单</h3>
+              <p>示例项目「客服助手」</p>
+              <div id="roles">
+                <button>开发 · 选模型和权限</button
+                ><button>运营 · 核对报价</button
+                ><button>财务 · 核对账单</button>
+              </div>
+              <button class="link" onclick="story(0)">读定价案例</button>
+            </div>
+            <div class="screen">
+              <div id="access">
+                <div class="row">
+                  <b>模型接入测试</b><small>本地模拟</small>
+                </div>
+                <label
+                  >模型<select id="model">
+                    <option>对话模型 A</option>
+                    <option>推理模型 B</option>
+                  </select></label
+                >
+                <label
+                  >令牌权限<select id="permit">
+                    <option>只允许对话模型</option>
+                    <option>允许全部模型</option>
+                  </select></label
+                >
+                <p id="allowed" aria-live="polite"></p>
+                <button class="cta" id="next">核对报价</button>
+              </div>
+              <div id="ops" hidden>
+                <div class="demo">
+                  <div class="row">
+                    <b>调用费用试算</b><small>示例价格，单位为元</small>
+                  </div>
+                  <div class="tabs" id="billing">
+                    <button>渠道报价</button><button>继承基础价</button
+                    ><button>两处都缺价</button>
+                  </div>
+                  <table class="prices">
+                    <tbody>
+                      <tr>
+                        <td>计费项</td>
+                        <td>用量</td>
+                        <td>每百万 Token</td>
+                        <td>金额</td>
+                      </tr>
+                      <tr>
+                        <td>输入</td>
+                        <td>50,000</td>
+                        <td id="inputUnit">2.00</td>
+                        <td id="inputCost">0.10</td>
+                      </tr>
+                      <tr>
+                        <td>输出</td>
+                        <td>10,000</td>
+                        <td id="unit"></td>
+                        <td id="amount"></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <div class="row total">
+                    <span>预计费用</span><output id="due"></output>
+                  </div>
+                  <div class="sub" id="why"></div>
+                </div>
+                <button class="cta" id="invoice">模拟调用并查账</button>
+              </div>
+              <div id="finance" hidden>
+                <b>费用明细</b>
+                <div id="receipt"></div>
+                <button class="link" onclick="selectGatewayStep(0)">重新选模型</button>
+              </div>
+            </div>
+          </div>
+          <div class="facts">
+            <p>
+              <strong>从选型到首调</strong
+              >我和产品团队一起确定首版范围，推动注册登录、模型广场和新手引导上线。客户工作台记录从注册到付费的进展，用量下降时提醒销售跟进。<br /><button
+                class="link"
+                onclick="customer()"
+              >
+                查看客户跟进示例
+              </button>
+            </p>
+            <p>
+              <strong>价格怎么验收</strong
+              >我参与制定企业计费规则，针对渠道报价差异设计了 10
+              个验收场景。这里演示其中三种价格处理方式，试算不产生真实费用。
+            </p>
+            <p>
+              <strong>国际站进行中</strong
+              >我负责钱包和授信方案，比较不同收款渠道的费率、结算周期与拒付风险，并制定订单对账方案。美元钱包已进入联合调试。
+            </p>
+          </div>
+        </section>
+        <section id="build">
+          <h2>漫剧 Agent · 从选剧本到出镜头</h2>
+          <div class="pair">
+            <div>
+              <h3>唯元剧创</h3>
+              <p>
+                我和研发把分镜、素材和模型调用放进同一张画布。工作台收到 10
+                家以上客户咨询。实录展示了从首次配置到生成短片的过程。
+              </p>
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster="media/demo.jpg"
+                src="https://weimeta-juchuang.glovedholly7.chatgpt.site/assets/product-demo.mp4"
+                aria-label="唯元剧创首次配置与实操"
+              ></video>
+              <div class="links">
+                <a
+                  class="cta"
+                  href="https://weimeta-juchuang.glovedholly7.chatgpt.site/#download"
+                  >下载 Windows / Mac</a
+                ><a
+                  href="https://weimeta-juchuang.glovedholly7.chatgpt.site/#demo"
+                  >看样片</a
+                >
+              </div>
+              <small
+                >公开内测版 2.0.1，模型调用按量收费。Mac 版适用于 Apple
+                芯片，尚未经过苹果公证。</small
+              >
+            </div>
+            <div>
+              <h3>剧本评估 <span>Script-Forge</span></h3>
+              <p>
+                我通过专家访谈确定首版范围，建立 15 维评分体系。单部 AI 初评约需
+                10 分钟，累计评估 300 余部，收到 5 家客户咨询。
+              </p>
+              <button
+                id="sf"
+                onclick="view(11 + phase)"
+                aria-label="放大官方界面截图"
+              >
+                <img alt="剧本评估界面" />
+              </button>
+              <div class="tabs" id="phases">
+                <button>导入剧本</button><button>八节点分析</button
+                ><button>评估报告</button>
+              </div>
+              <div class="links">
+                <a class="cta" href="https://github.com/weimeta-ai/Script-Forge"
+                  >在 GitHub 查看源码</a
+                ><a href="https://github.com/weimeta-ai/Script-Forge#readme"
+                  >部署说明</a
+                >
+              </div>
+              <small
+                >截图来自 WEIMETA
+                官方仓库，AGPL-3.0。这里展示公开示例，无需上传剧本。</small
+              >
+            </div>
+          </div>
+        </section>
+        <section id="works" aria-label="产品决策记录">
+          <article class="case">
+            <div>
+              <div class="project">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="4" y="2" width="16" height="20" rx="2" />
+                  <path d="M8 8h8M8 12h8M8 16h4" /></svg
+                >AI 剧本评估
+              </div>
+              <h3>同一批英文剧本，<br />有七部评级对不上。</h3>
+              <p class="desc">
+                我挑出与竞品评级有分歧的剧本，逐部记录原因。调整提示词后，再把同样的
+                20 部剧本跑一遍，检查原来一致的评级有没有变化。
+              </p>
+              <button class="link" onclick="story(1)">查看评级校准过程</button>
+            </div>
+            <div class="demo">
+              <div class="row">
+                <b>与竞品评级一致数</b><small>北美英文剧本</small>
+              </div>
+              <div class="tabs" id="rating">
+                <button>校准前</button><button>校准后</button>
+              </div>
+              <output class="metric" id="metric"></output>
+              <div class="dots" aria-hidden="true"></div>
+              <div class="sub">每格代表一部，深色表示一致。仅展示总数。</div>
+            </div>
+          </article>
+          <article class="case">
+            <div>
+              <div class="project">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path
+                    d="M7 4v16M17 4v16M2 10h5M17 10h5M2 15h5M17 15h5"
+                  /></svg
+                >唯元剧创
+              </div>
+              <h3>镜头的最后一帧坏了，<br />要从哪一步重做？</h3>
+              <p class="desc">
+                创作者可能已经选好了角色、场景和起始画面。我和三位研发一起，把首尾帧重绘、素材版本和失败恢复放进同一套工作台。
+              </p>
+              <button class="link" onclick="story(2)">看镜头验收过程</button>
+            </div>
+            <div class="demo">
+              <div class="row"><b>镜头重做范围</b><small>交互示意</small></div>
+              <div class="board" id="frames"></div>
+              <p id="scope" aria-live="polite"></p>
+            </div>
+          </article>
+        </section>
+        <section id="skills">
+          <h2>五个 WorkBuddy 技能</h2>
+          <p class="lead">
+            做客户接入和视频项目时，有些问题每周都会碰到。我把处理步骤整理成技能，以唯元智创的名义上架。选一项看看怎么用。
+          </p>
+          <div class="skillgrid">
+            <div id="skilllist">
+              <button>AI 编程工具接入</button><button>API 调用诊断</button
+              ><button>漫剧剧本评估</button><button>Seedance 视频生成</button
+              ><button>本地音视频处理</button>
+            </div>
+            <div id="skillbody" aria-live="polite"></div>
+          </div>
+        </section>
+        <section id="growth">
+          <h2>我怎么把内容做成获客渠道</h2>
+          <p class="lead">
+            我运营个人账号，写教程、做周报，也策划试用活动。这些内容和活动累计为
+            Token 平台引入了 700 余名个人用户。
+          </p>
+          <div class="pair">
+            <div>
+              <h3>把接入过程写给开发者</h3>
+              <p>
+                一篇教程只解决一个具体问题。比如在 Codex
+                里切换模型，连接成功以后，怎么知道工具调用也能用？
+              </p>
+              <button class="cover" onclick="note(0)">
+                <img
+                  loading="eager"
+                  src="media/codex.jpg"
+                  alt="Codex 和 CC Switch 接入教程封面"
+                /></button
+              ><button class="link" onclick="note(0)">读接入教程节选</button>
+            </div>
+            <div>
+              <h3>一分钟 AI 周报怎么做</h3>
+              <p>
+                从选题到发布，我把能批量处理的步骤交给工具，保留信源核验和人工审核。再根据五个平台的反馈调整下一期。
+              </p>
+              <div class="journal">
+                <strong>约 250 条图文和视频</strong>
+                <p>
+                  在产量相当的情况下，原来需要约一周的制作工作，现在可以在 3
+                  小时以内完成。
+                </p>
+                <button class="link" onclick="note(1)">
+                  读一期周报的制作记录
+                </button>
+              </div>
+              <a class="link" href="https://www.woshipm.com/ai/6353533.html"
+                >我的产品文章 · 场景与竞品推演 ↗</a
+              >
+            </div>
+          </div>
+        </section>
+        <section id="archive">
+          <h2>以前的作品</h2>
+          <p>
+            做产品之前，我做过账号运营、短视频和获客工具。这里保留了旧站的 11
+            页作品集，第 5、7
+            页以示意图替代含有账号信息的后台截图，最后四页是健身助手 Zero-G。
+          </p>
+          <div class="strip"></div>
+          <div class="links">
+            <button class="cta" onclick="view(0)">翻看全部 11 页</button
+            ><a href="https://liwenhao.me/index%20app.html">体验 Zero-G ↗</a
+            ><a href="https://liwenhao.me/aigc-demo.html">旧版 AIGC Demo ↗</a>
+          </div>
+          <small style="color: #60646c"
+            >旧版 AIGC Demo 保留原页面，生成服务尚未验证。</small
+          >
+        </section>
+        <dialog id="viewer" aria-label="作品看图">
+          <div class="row">
+            <span id="caption"></span
+            ><button aria-label="关闭图片" onclick="viewer.close()">×</button>
+          </div>
+          <div class="pic"><img id="large" alt="作品图" /></div>
+          <div class="row">
+            <button aria-label="上一张" onclick="turn(-1)">←</button
+            ><a id="orig" target="_blank" rel="noopener">打开大图</a
+            ><button aria-label="下一张" onclick="turn(1)">→</button>
+          </div>
+        </dialog>
+        <section id="me">
+          <h2>关于我</h2>
+          <div>
+            <p>
+              我在四川电影电视学院学数字媒体艺术。做新媒体时，我常问销售，昨天的视频发出去之后，有多少人来问？
+            </p>
+            <p>
+              现在做 AI
+              创作工具，我也会一直跟到最后。模型跑完了，我想知道剪辑师愿意把哪一条放进时间线，以及拿到这条镜头花了多少钱。
+            </p>
+            <details>
+              <summary><span>2026.04 至今</span>唯元智创　AI 产品经理</summary>
+              <p>
+                主导企业级大模型 API 网关从 0 到 1
+                的产品设计，参与计费规则制定，负责国际站钱包与授信方案。主导剧本评估和唯元剧创产品设计，将五项工作流程整理为
+                WorkBuddy 技能。通过个人内容与活动为平台引入 700 余名 C 端用户。
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>2024.10 至 2026.03</span>深圳超算力量科技有限公司　AI
+                媒体产品经理
+              </summary>
+              <p>
+                和市场、销售一起梳理获客流程，推进 AI
+                文案、混剪、分发和私信触达。项目内容生产效率提升 5
+                倍以上，月均获取 100 至 300 条意向客户线索。
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>2024.04 至 2024.10</span
+                >深圳超算力量科技有限公司　新媒体运营
+              </summary>
+              <p>
+                搭建液冷超充业务的抖音与视频号矩阵，规范脚本和销售跟进流程。矩阵日均曝光环比增长
+                300%，转化率提升 3 倍，月均约 60 条线索。
+              </p>
+            </details>
+          </div>
+        </section>
+        <section id="more">
+          <div class="repo">
+            <h3>更多 GitHub 项目</h3>
+            <a href="https://github.com/HAOZI688/manju-agent"
+              ><b>manju-agent</b>漫剧分析 Agent ↗</a
+            ><a href="https://github.com/HAOZI688/-demo"
+              ><b>爆款猎人 Demo</b>漫剧 AI 分析演示 ↗</a
+            ><a href="https://github.com/HAOZI688/zero-g-app"
+              ><b>Zero-G</b>健身助手源码 ↗</a
+            >
+          </div>
+          <br />
+          <h2>在其他地方找到我</h2>
+          <div class="links">
+            <a href="https://github.com/HAOZI688">个人 GitHub ↗</a
+            ><a href="https://github.com/orgs/think2do/repositories"
+              >think2do 社区 ↗</a
+            ><a href="https://www.woshipm.com/u/1674634">人人都是产品经理 ↗</a
+            ><a href="https://www.producthunt.com/@liwehao">Product Hunt（可能受限）↗</a
+            ><a href="https://www.douyin.com/search/歪比巴卜泡泡唐?type=user"
+              >抖音搜「歪比巴卜泡泡唐」↗</a
+            ><button
+              onclick="
+                openText(
+                  '微信',
+                  '<h2 id=title>加我微信</h2><img style=\'display:block;width:min(100%,320px);margin:auto\' alt=微信二维码 src=wechat-qr.jpg>',
+                )
+              "
+            >
+              微信二维码
+            </button>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <button class="copy" onclick="copyMail(this)">
+          <span>复制邮箱</span></button
+        ><a href="mailto:liwenhaopr@proton.me">liwenhaopr@proton.me</a
+        ><a href="#top">回到顶部 ↑</a>
+      </footer>
+    </div>
+    <dialog aria-labelledby="title">
+      <div class="row">
+        <span id="topic"></span
+        ><button aria-label="关闭" onclick="box.close()">×</button>
+      </div>
+      <div id="text"></div>
+    </dialog>
+    <script src="portfolio.js"></script>
+  </body>
+</html>

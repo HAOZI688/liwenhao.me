@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/portfolio-05.png",
+      "destination": "/media/05.svg",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio-07.png",
+      "destination": "/media/07.svg",
+      "permanent": false
+    }
+  ]
+}
