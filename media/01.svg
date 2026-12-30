@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620">
+  <rect width="1100" height="620" fill="#f0f4f9"/>
+  <g font-family="Helvetica Neue, PingFang SC, Microsoft Yahei, sans-serif" fill="#223154">
+    <text x="76" y="86" font-size="20" font-weight="600" letter-spacing="4" fill="#204fda">WENHAO LI    /    PORTFOLIO</text>
+    <path d="M76 120H1024" stroke="#b8c7df"/>
+    <text x="70" y="252" font-weight="600" font-size="88">李文浩</text>
+    <text x="76" y="330" font-size="50">Wenhao Li</text>
+    <path d="M74 356Q196 337 324 350" stroke="#204fda" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <text x="76" y="486" font-size="34" font-weight="600">从内容运营到产品设计</text>
+    <text x="76" y="544" font-size="24">社交媒体作品　/　运营工具　/　Zero-G 健身助手</text>
+    <g transform="translate(768 215) rotate(8 94 110)">
+      <rect width="202" height="242" rx="8" fill="#d9e3f9"/>
+      <rect x="-33" y="25" width="202" height="242" rx="8" fill="#204fda"/>
+      <path d="M-5 142Q50 106 79 150T142 140" stroke="#fff" stroke-width="5" fill="none"/>
+      <circle cx="102" cy="87" r="21" fill="#ffdf96"/>
+    </g>
+  </g>
+</svg>

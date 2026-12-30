@@ -2,7 +2,6 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 30px;
 }
 body {
@@ -84,7 +83,7 @@ nav svg {
   display: grid;
   grid-template-columns: 56% 44%;
   align-items: center;
-  padding: clamp(62px, 6vw, 100px) 0 clamp(90px, 9vw, 142px);
+  padding: clamp(46px, 4vw, 72px) 0 clamp(72px, 7vw, 102px);
 }
 h1 {
   font-weight: 600;
@@ -473,6 +472,7 @@ dialog {
   padding: clamp(24px, 4vw, 54px);
   border-radius: 18px;
   width: min(630px, 92%);
+  overscroll-behavior: contain;
   max-height: 86dvh;
   color: inherit;
 }
@@ -551,7 +551,7 @@ dialog a {
     display: flex;
     flex-direction: column;
     align-items: start;
-    padding: 38px 0 60px;
+    padding: 25px 0 55px;
   }
   h1 {
     font-size: clamp(34px, 9.5vw, 56px);
@@ -562,7 +562,8 @@ dialog a {
   }
   .photos {
     margin: 52px auto 0;
-    width: min(96%, 410px);
+    width: min(82%, 352px);
+    order: 3;
   }
   .a {
     height: 64%;
@@ -661,9 +662,6 @@ dialog a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .snap {
     transition: none;
   }
@@ -877,7 +875,7 @@ nav {
 }
 .actions {
   flex-wrap: wrap;
-  gap: 16px 22px;
+  gap: 12px;
 }
 @media (max-width: 920px) {
   nav {
@@ -979,6 +977,7 @@ nav {
   color: var(--mut);
   max-width: 42em;
   margin: 14px 0 34px;
+  text-wrap: pretty;
 }
 .desk,
 .skillgrid,
@@ -1130,6 +1129,7 @@ blockquote {
 .cover,
 .cover img {
   width: 100%;
+  height: auto;
   display: block;
   border-radius: 10px;
 }
@@ -1137,7 +1137,7 @@ blockquote {
   background: #f1f4fa;
 }
 .journal strong {
-  font-size: 24px;
+  display: inline-block;
 }
 .journal .link {
   margin-top: 0;
@@ -1154,10 +1154,31 @@ nav {
 .actions .link {
   margin: 0;
 }
-#resumePdf {
-  display: inline-block;
+.cv-links {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 26px;
+}
+.cv-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 18px;
+  border-radius: 9px;
+  background: #eef3fc;
+  color: #173a9b;
   font-size: 15px;
-  color: white;
+  font-weight: 500;
+}
+.cv-links a:hover {
+  background: #dfe9ff;
+}
+.cv-links a small {
+  margin: 0;
+  color: inherit;
+  white-space: nowrap;
+  font-weight: 600;
 }
 @media (max-width: 900px) {
   nav {
@@ -1259,9 +1280,6 @@ nav {
     gap: 12px;
     font-size: 14px;
   }
-  nav a[href="#growth"] {
-    display: none;
-  }
   .actions {
     gap: 16px;
   }
@@ -1352,7 +1370,7 @@ body {
 #top .bio {
   margin: 16px 0 28px;
   font-size: clamp(15px, 1.15vw, 17px);
-  max-width: 31em;
+  max-width: 32em;
 }
 .metrics-bar {
   grid-column: 1 / -1;
@@ -1363,7 +1381,7 @@ body {
   padding-top: 28px;
   border-top: 1px solid #e6e8ee;
 }
-.metrics-bar > div {
+.metrics-bar > a {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -1526,9 +1544,6 @@ body {
   margin-top: 16px;
   background: #f5f3ec;
 }
-.growth-sub strong {
-  font-size: 20px;
-}
 .resume-sub {
   margin-top: -12px !important;
   font-size: 14px;
@@ -1554,7 +1569,7 @@ dialog small {
 
 @media (max-width: 760px) {
   #top h1 {
-    font-size: clamp(28px, 7.6vw, 40px);
+    font-size: clamp(24px, 7.3vw, 40px);
     line-height: 1.32;
   }
   .subhead {
@@ -1575,11 +1590,10 @@ dialog small {
     padding-top: 20px;
   }
   nav {
-    gap: 14px;
-    font-size: 13.5px;
+    gap: clamp(7px, 3vw, 14px);
+    font-size: clamp(12px, 3.4vw, 14px);
   }
   nav a[href="#archive"],
-  nav a[href="#growth"],
   nav a[href="#skills"],
   nav a[href="#me"] {
     display: none;
@@ -1599,4 +1613,168 @@ dialog small {
   .harness-flow {
     font-size: 11px;
   }
+}
+
+h1, h2, h3, .subhead, .metrics-bar span {
+  text-wrap: balance;
+}
+#top .bio {
+  text-wrap: pretty;
+}
+.bio strong {
+  font-weight: 600;
+  color: #191a1e;
+  white-space: nowrap;
+}
+.byline {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  margin-top: 17px;
+}
+.byline button {
+  margin: 0;
+}
+.actions .mail {
+  min-height: 46px;
+  justify-content: center;
+  padding: 10px 17px;
+  border: 1px solid #1c1d21;
+}
+.actions .secondary {
+  background: #fff;
+  border-color: #b9c3d8;
+  color: #173a9b;
+}
+.actions .mail:hover {
+  color: #fff;
+  border-color: var(--blue);
+  background: var(--blue);
+}
+.metrics-bar a:hover strong {
+  color: var(--blue);
+}
+.metrics-bar strong {
+  line-height: 1.42;
+}
+.metrics-bar a {
+  gap: 8px;
+}
+#build .pair h3 span {
+  white-space: nowrap;
+}
+#gateway .rail h3, .journal strong {
+  font-size: clamp(20px, 1.85vw, 25px);
+  line-height: 1.42;
+  text-wrap: balance;
+}
+.growth-sub strong {
+  font-size: 19px;
+}
+#growth .journal {
+  padding: 5% 6%;
+}
+.journal p:last-child {
+  margin-bottom: 0;
+}
+#skills .lead {
+  margin-bottom: 12px;
+}
+.proof-link {
+  margin: 0 0 24px;
+  color: var(--blue);
+}
+.skill-proof {
+  display: block;
+  width: 100%;
+  border-radius: 10px;
+}
+#me .section-tag {
+  color: var(--blue);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+dialog[aria-labelledby] > .row {
+  position: sticky;
+  top: calc(-1 * clamp(24px, 4vw, 54px));
+  padding-block: 5px;
+  background: white;
+  z-index: 1;
+}
+#rating .demo > .row, .reception-screen > .row {
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+#rating .sub, #scope {
+  text-wrap: pretty;
+}
+#rating .project svg {
+  flex-shrink: 0;
+}
+#me .cv-links {
+  max-width: 640px;
+}
+@media (min-width: 761px) and (max-width: 1040px) {
+  .actions .mail {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+  #top h1 {
+    font-size: 3.7vw;
+  }
+  .subhead {
+    font-size: 16px;
+  }
+  .bio {
+    padding-right: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .actions {
+    display: grid;
+    grid-template-columns: 1.13fr 1fr;
+    gap: 8px;
+  }
+  .actions .mail {
+    font-size: clamp(12px, 3.45vw, 15px);
+    padding: 9px 3px;
+    min-height: 42px;
+    white-space: nowrap;
+  }
+  #top > div:first-child {
+    width: 100%;
+  }
+  #top .bio {
+    line-height: 1.78;
+    margin: 12px 0 20px;
+  }
+  .subhead {
+    margin-top: 12px;
+    font-size: clamp(14px, 4.05vw, 17px);
+  }
+  .byline { margin-top: 12px; }
+  .metrics-bar {
+    gap: 20px 9px;
+    margin-top: 24px;
+    padding-top: 21px;
+  }
+  .metrics-bar strong {
+    font-size: clamp(18px, 5.15vw, 23px);
+  }
+  .metrics-bar span {
+    font-size: clamp(11px, 3.1vw, 13px);
+  }
+  .metrics-bar a { gap: 3px; }
+  h2 { line-height: 1.4; }
+  .cv-links a { padding: 12px; font-size: 14px; }
+  #me { padding-top: 0; }
+  #me h2 { margin-bottom: 18px; }
+  #archive { margin-top: 32px; }
+  #gateway .rail h3 { font-size: 22px; }
+  .links { row-gap: 14px; }
+}
+@media (max-width: 350px) {
+  .cv-links a { padding: 12px 9px; font-size: 12px; }
+  .metrics-bar strong { font-size: 17px; }
+  .actions .mail { font-size: 11.6px; }
 }

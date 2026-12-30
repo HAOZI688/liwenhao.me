@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620">
+  <rect width="1100" height="620" fill="#f0f4f9"/>
+  <g font-family="Helvetica Neue, PingFang SC, Microsoft Yahei, sans-serif" fill="#223154">
+    <text x="74" y="96" font-size="42" font-weight="600">多平台内容表现</text>
+    <text x="74" y="146" font-size="22">历史作品　/　运营后台汇总快照</text>
+    <rect x="72" y="190" width="956" height="310" rx="14" fill="#fff"/>
+    <path d="M120 337H980 M395 227V461 M706 227V461" stroke="#dae1ef"/>
+    <g font-size="22" fill="#536580">
+      <text x="118" y="256">账号总量</text><text x="434" y="256">作品总量</text><text x="747" y="256">作品访问总量</text>
+      <text x="118" y="393">评论总量</text><text x="434" y="393">点赞总量</text><text x="747" y="393">分享总量</text>
+    </g>
+    <g font-size="40" font-weight="600">
+      <text x="118" y="307">93</text><text x="434" y="307">2,347</text><text x="747" y="307">248.67 万</text>
+      <text x="118" y="448">7,155</text><text x="434" y="448">4.18 万</text><text x="747" y="448">1,724</text>
+    </g>
+    <text x="74" y="559" font-size="20" fill="#536580">数据按历史后台口径汇总，未展示单个账号明细。</text>
+  </g>
+</svg>

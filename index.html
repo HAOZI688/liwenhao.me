@@ -5,10 +5,15 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta
       name="description"
-      content="李文浩，深圳 AI 产品经理。专注于企业级大模型 API 网关、多模态创作 Agent（唯元剧创）、剧本评估（Script-Forge）与企业客户接待 Agent（唯小元）的落地与商业化。"
+      content="李文浩，深圳 AI 产品经理。主导企业级大模型 API 网关从 0 到 1 搭建，设计短剧选本与多模态创作工具，通过开发者内容和试用活动为平台引入 700 余名个人用户。"
     />
     <title>李文浩 | AI 产品经理 · 企业级大模型平台与 AI Agent</title>
-    <link rel="stylesheet" href="portfolio.css" />
+    <link rel="canonical" href="https://www.liwenhao.me/" />
+    <meta property="og:title" content="李文浩 · AI 产品经理 | 企业级平台与多模态 Agent" />
+    <meta property="og:description" content="试算一笔模型账单，看看创作者如何修改一个镜头，了解我如何通过开发者内容获客。" />
+    <meta property="og:url" content="https://www.liwenhao.me/" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="portfolio.css?v=20261230" />
   </head>
   <body>
     <div>
@@ -27,17 +32,21 @@
             />
             <path stroke-width="1.4" d="M37 49Q82 38 137 41" /></svg
         ></a>
-        <nav>
-          <a href="#gateway">网关</a><a href="#build">漫剧</a
-          ><a href="#reception">Agent</a><a href="#skills">技能</a
-          ><a href="#growth">增长</a><a href="#archive">作品集</a
-          ><a href="#me">关于我</a><button onclick="resume()">简历</button>
+        <nav aria-label="作品导航">
+          <a href="#gateway">网关</a>
+          <a href="#build">创作</a>
+          <a href="#growth">增长</a>
+          <a href="#reception">接待</a>
+          <a href="#skills">技能</a>
+          <a href="#me">关于我</a>
+          <a href="#archive">作品集</a>
+          <button onclick="resume()" aria-haspopup="dialog">简历</button>
         </nav>
       </header>
       <main>
         <section id="top">
           <div>
-            <p class="eyebrow">AI 产品经理 · 企业级 AI 平台 &amp; AI Agent</p>
+            <p class="eyebrow">深圳　/　企业级 AI 平台 · 多模态 Agent</p>
             <h1>
               我是<span
                 >李文浩<svg
@@ -48,25 +57,21 @@
                 >
                   <path d="M3 9 Q70 -1 215 5" stroke-width="4" />
                   <path d="M28 10Q128 3 203 9" stroke-width="1.6" /></svg></span
-              >，<br />专注 AI 产品落地与商业化。
+              >，AI 产品经理。
             </h1>
-            <p class="subhead">
-              从企业级大模型网关，到能够执行复杂任务的 AI Agent。
-            </p>
+            <p class="subhead">从大模型基础设施，到 AI 应用与商业增长。</p>
             <p class="bio">
-              我关注模型能力、用户体验与商业价值之间的关系，也习惯用 AI Coding
-              亲手搭建原型，验证一个产品想法是否值得投入。目前在深圳，主要负责企业级
-              AI 平台与多模态应用产品。
+              我主导从 0 到 1 搭建企业级大模型 API 网关，也和研发一起做了短剧选本与分镜创作工具。通过个人新媒体发布接入教程、策划试用活动，我为平台引入了 <strong>700 余名个人用户</strong>。
             </p>
             <div class="actions">
-              <a class="mail" href="#gateway">查看产品案例</a
-              ><button class="link" onclick="resume()">下载个人简历</button
-              ><a class="actiongit" href="https://github.com/HAOZI688"
-                >GitHub ↗</a
-              >
+              <a class="mail" href="#gateway">企业级 AI 平台与商业化</a>
+              <a class="mail secondary" href="#build">Agent 与多模态应用</a>
+            </div>
+            <div class="byline">
+              <button class="link" onclick="resume()" aria-haspopup="dialog">查看公开简历</button>
+              <a class="actiongit" href="https://github.com/HAOZI688">GitHub ↗</a>
             </div>
           </div>
-          <!-- 后续更换职业照时，直接替换 media/portrait.jpg 或调整 .snap 背景图即可 -->
           <button
             class="photos"
             aria-label="交换两张照片的前后位置"
@@ -90,45 +95,31 @@
               />
             </svg>
           </button>
-          <div class="metrics-bar" aria-label="核心项目与验证成果">
-            <div>
-              <strong>亿元级</strong>
-              <span>所在大模型网关交易规模</span>
-            </div>
-            <div>
-              <strong>80+ 模型</strong>
-              <span>聚合多上游渠道与企业权限治理</span>
-            </div>
-            <div>
-              <strong>300+ 剧本</strong>
-              <span>15 维评估，同批竞品一致率 100%</span>
-            </div>
-            <div>
-              <strong>32 / 32</strong>
-              <span>企业接待 Agent 模拟评测全通过</span>
-            </div>
+          <div class="metrics-bar" aria-label="项目成果">
+            <a href="#gateway"><strong>亿元级</strong><span>所在平台累计交易流水</span></a>
+            <a href="#gateway"><strong>80 个在售模型</strong><span>平台接入 140 家上游渠道</span></a>
+            <a href="#rating"><strong>300+ 部剧本</strong><span>AI 初评约 10 分钟 / 部</span></a>
+            <a href="#growth"><strong>700+ 个人用户</strong><span>个人内容和试用活动引入</span></a>
           </div>
         </section>
 
         <section id="gateway">
-          <p class="section-tag">01 · 企业级 AI 平台 / MaaS</p>
-          <h2>Token 平台｜企业级大模型 API 网关</h2>
+          <p class="section-tag">01 · Token 平台 / MaaS</p>
+          <h2>企业级大模型 API 网关</h2>
           <p class="lead">
-            面向大型 B 端客户与开发者，主导企业级大模型 API 网关从 0 到 1
-            搭建。平台聚合 80+
-            在售模型与百家级上游渠道，服务千级企业及开发者账号。我把分组权限、渠道定价与账单核对串成闭环，你可以用下面的「客服助手」试算一笔调用费用。
+            我主导网关从 0 到 1 的产品建设，让大型企业的开发团队按权限选模型、运营统一管理多家供应商的报价、财务逐笔核对账单。平台有 1,500 余个账号，累计交易流水约 1 亿元。
           </p>
           <div class="desk">
             <div class="rail">
-              <h3>一笔调用的账单</h3>
-              <p>示例项目「客服助手」</p>
+              <h3>渠道缺价，还能调用吗？</h3>
+              <p>模拟一次「客服助手」调用，切换报价，看看账单如何变化。</p>
               <div id="roles">
                 <button>开发 · 选模型和权限</button
                 ><button>运营 · 核对报价</button
                 ><button>财务 · 核对账单</button>
               </div>
               <button class="link" onclick="story(0)">
-                读产品决策与定价验收案例
+                看定价规则与对账案例
               </button>
             </div>
             <div class="screen">
@@ -200,39 +191,29 @@
           </div>
           <div class="facts">
             <p>
-              <strong>权限分组与 7 步首调</strong
-              >协同研发、测试与运营推动国内站注册登录、模型广场与新手引导上线。按账号权限与可用范围筛选模型分组，并通过客户管理工作台跟踪从注册到付费进展，用量下降时提醒销售跟进。<br /><button
-                class="link"
-                onclick="customer()"
-              >
-                查看客户跟进示例
-              </button>
+              <strong>模型接入与权限</strong>
+              推动模型广场和新手引导上线。统一模型广场与 API Key 的分组规则，让开发者在调用前看清可用模型与价格。按渠道规划每分钟请求数与 Token 上限（RPM / TPM）。
             </p>
             <p>
-              <strong>定价规则与成本治理</strong
-              >拆分企业售价与多上游渠道采购成本，制定单位换算校验、基础价继承与缺价拦截规则。用
-              Codex 搭建交互原型，设计 10
-              个模拟计费验收场景，覆盖按量、按次与 5 分钟 / 1 小时缓存写入。
+              <strong>计费与结算</strong>
+              区分采购成本、客户合同价和结算金额，用 Codex 搭建原型，设计 10 个模拟计费场景。负责国际站美元钱包、授信和优惠券方案，对比 Stripe 与 Antom 的结算和拒付风险，推动钱包进入研发联调。
             </p>
             <p>
-              <strong>国际站钱包与收款</strong
-              >负责海外站美元钱包、授信与优惠券规则，按香港主体对比 Stripe 与
-              Antom
-              的结算周期、费率与拒付风险，明确实单验账与订单对账方案，推动美元钱包进入研发联调。
+              <strong>客户成功工作台</strong>
+              用飞书多维表格跟踪首次调用、付费与消费变化。对未首调的客户先排查接入问题，付费后按消费降幅预警，合并重复提醒并标记恢复状态。<br />
+              <button class="link" onclick="customer()">查看客户跟进示例</button>
             </p>
           </div>
         </section>
 
         <section id="build">
-          <p class="section-tag">02 · 多模态 AI Agent &amp; 模型效果评测</p>
-          <h2>唯元剧创 &amp; Script-Forge｜从选剧本到出镜头</h2>
+          <p class="section-tag">02 · 多模态 Agent 与效果评测</p>
+          <h2>从选剧本到出镜头</h2>
           <div class="pair">
             <div>
               <h3>唯元剧创 <span>多模态 Agent 工作台</span></h3>
               <p>
-                与 3 名研发人员将剧本拆解、分镜规划、生图与视频生成串联为可视化
-                Agent 工作流，支持逐镜头选模型、费用预估、首尾帧局部重绘与原任务
-                ID 异常恢复。公开内测已收到 10 家以上客户咨询。
+                我主导创作工作台设计，和 3 名研发以分镜为单位编排生图和视频任务。创作者可以逐镜选模型、预估费用，返工时保留已确认的角色和场景。公开内测收到 10 家以上客户咨询。
               </p>
               <video
                 controls
@@ -258,12 +239,9 @@
               >
             </div>
             <div>
-              <h3>Script-Forge <span>大模型剧本评估与评测</span></h3>
+              <h3>Script-Forge <span>AI 剧本评估</span></h3>
               <p>
-                访谈行业专家后建立 15
-                维评分体系，替代原先编辑每天约 5 部的人工初筛。AI
-                单部初评约 10 分钟、支持批量异步分析并输出分项依据，累计评估
-                300 余部，收到 5 家客户咨询。
+                编辑原先每天初筛约 5 部剧本。我访谈行业专家，把选本经验拆成 15 个评分维度，分别展示商业潜力、内容风险与原文依据。单部初评约 10 分钟，累计评估 300 余部，收到 5 家客户咨询。
               </p>
               <button
                 id="sf"
@@ -279,7 +257,7 @@
               <div class="links">
                 <a class="cta" href="https://github.com/weimeta-ai/Script-Forge"
                   >在 GitHub 查看源码</a
-                ><a href="https://github.com/weimeta-ai/Script-Forge#readme"
+                ><a href="https://github.com/weimeta-ai/Script-Forge/blob/main/DEPLOY.md"
                   >部署说明</a
                 >
               </div>
@@ -292,7 +270,7 @@
         </section>
 
         <section id="works" aria-label="产品决策记录">
-          <article class="case">
+          <article class="case" id="rating">
             <div>
               <div class="project">
                 <svg
@@ -305,27 +283,23 @@
                   <path d="M8 8h8M8 12h8M8 16h4" /></svg
                 >Script-Forge · 模型效果评测与版本管理
               </div>
-              <h3>同一批英文剧本，<br />有七部评级对不上。</h3>
+              <h3>20 部英文剧本中，<br />有 7 部与竞品评级不同</h3>
               <p class="desc">
-                我构建了 20 部北美英文剧本评测集，拆解原创性、叙事逻辑等维度的
-                Bad Case 偏差，迭代 Prompt 后全量回归验证。同时制定 Prompt
-                版本启用规则：历史样本不足时仅输出调优建议，避免少量样本误改评分标准。
+                对照竞品逐项检查评分依据后，我调整了原创性和叙事逻辑等维度的提示词。每次修改都重跑全部 20 部，检查原本一致的 13 部是否退化。历史样本不足时，系统仅提供调优建议，保留当前版本。
               </p>
-              <button class="link" onclick="story(1)">
-                查看评测集设计与版本治理过程
-              </button>
+              <button class="link" onclick="story(1)">查看评测集设计与版本准入规则</button>
             </div>
             <div class="demo">
               <div class="row">
                 <b>与竞品评级一致数</b><small>20 部北美英文剧本回归</small>
               </div>
-              <div class="tabs" id="rating">
-                <button>校准前 (65%)</button><button>校准后 (100%)</button>
+              <div class="tabs" id="ratingTabs">
+                <button>校准前</button><button>校准后</button>
               </div>
               <output class="metric" id="metric"></output>
               <div class="dots" aria-hidden="true"></div>
               <div class="sub">
-                每格代表一部，深色表示与竞品同档。仅展示该评测批次总数。
+                每格代表一部，深色表示与竞品同档。结果仅限这 20 部剧本的同批回归，不代表新剧本的准确率。
               </div>
             </div>
           </article>
@@ -346,12 +320,10 @@
               </div>
               <h3>镜头的最后一帧坏了，<br />要从哪一步重做？</h3>
               <p class="desc">
-                参与 Agent Harness
-                执行控制设计：将异步视频生成改为等待回调而非反复轮询；网络中断时按原任务
-                ID 找回已生成片段，避免重复计费。返工时保留已选角色与场景，只重绘出错的首尾帧或重试单节点。
+                我参与设计 Agent 的执行和恢复规则。改尾帧时保留首帧、人物和场景，只重做当前镜头。若生成进度查询中断，先用原任务 ID 查询结果，再决定是否重试。连续测试中，第 43 段就是这样找回的。
               </p>
               <button class="link" onclick="story(2)">
-                看 Agent 编排与 95 片段验收过程
+                看 95 段连续测试与第 43 段恢复记录
               </button>
             </div>
             <div class="demo">
@@ -369,17 +341,55 @@
           </article>
         </section>
 
+        <section id="growth">
+          <p class="section-tag">03 · 产品增长与获客</p>
+          <h2>从接入教程到首次调用</h2>
+          <p class="lead">
+            开发者看完模型介绍，常常卡在客户端配置或第一次报错。我把接入步骤和排错方法写成教程，让读者能在自己的工具里完成一次调用。
+          </p>
+          <div class="pair">
+            <div>
+              <h3>引入 700 余名个人用户</h3>
+              <p>
+                我在个人账号实测 Codex、WorkBuddy 等工具，配合试用活动为 Token 平台获客。下面这篇教程展示了如何用 CC Switch 管理模型连接。
+              </p>
+              <button class="cover" onclick="note(0)">
+                <img
+                  loading="eager"
+                  width="960" height="540" src="media/codex.jpg"
+                  alt="Codex 和 CC Switch 接入教程封面"
+                /></button
+              ><button class="link" onclick="note(0)">读接入教程节选</button>
+            </div>
+            <div>
+              <h3>用 AI 缩短制作周期</h3>
+              <p>选题采集、文案初稿和视频制作交给工作流。我负责核查信源、审核成稿，再根据五个平台的发布数据调整选题。</p>
+              <div class="journal">
+                <strong>同等产量，从一周到 3 小时以内</strong>
+                <p>累计制作约 250 条图文与视频，分发至公众号、视频号、B 站、小红书和抖音。</p>
+                <button class="link" onclick="note(1)">读一期 AI 周报的制作记录</button>
+              </div>
+              <div class="journal growth-sub">
+                <strong>超算引流 · 月均 100–300 条意向线索</strong>
+                <p>在深圳超算力量，我为液冷超充业务设计了 AI 文案、素材混剪、审核和分发流程，把分散在各平台私信里的建站意向交给销售跟进。内容生产效率提升 5 倍以上。</p>
+              </div>
+              <a class="link" href="https://www.woshipm.com/ai/6353533.html"
+                >产品文章 · 场景与竞品推演 ↗</a
+              >
+            </div>
+          </div>
+        </section>
+
         <section id="reception">
-          <p class="section-tag">03 · 企业级对话 Agent &amp; 人机协同</p>
+          <p class="section-tag">04 · 对话 Agent 与人机协同</p>
           <h2>唯小元｜企业客户接待 Agent</h2>
           <p class="lead">
-            面向企业官网与微信高频咨询场景，基于 30
-            条人工审核的业务问答构建智能接待 Agent（微信小范围试点）。核心解决多轮意图合并、客户改口取消旧答复，以及高风险场景转人工后自动静默停答。点击左侧场景体验决策路由：
+            客户把需求拆成几条消息，发到一半又改口，助手该回复哪一句？我用 30 条审核问答设计接待流程，在微信小范围试点中验证多轮对话和人工接管。
           </p>
           <div class="desk reception-desk">
             <div class="rail">
               <h3>模拟一次客户接待</h3>
-              <p>30 条审核知识库 · 4 类路由决策</p>
+              <p>30 条审核问答 · 4 个模拟场景</p>
               <div id="agentScenarios">
                 <button>1. 常见问答 · 知识库直答</button>
                 <button>2. 多轮追问 · 会话记忆合并</button>
@@ -387,7 +397,7 @@
                 <button>4. 异常/商务 · 转人工并静默</button>
               </div>
               <button class="link" onclick="story(3)">
-                读 32 题模拟评测与微信实测记录
+                看选答对比与微信试点记录
               </button>
             </div>
             <div class="screen reception-screen" aria-live="polite">
@@ -407,30 +417,27 @@
           </div>
           <div class="facts">
             <p>
-              <strong>知识边界与防幻觉</strong
-              >以人工审核的 30
-              条业务问答为知识库，常见问题直接命中回答，复杂问法由模型匹配条目；严格拦截未公开定价、敏感格式与内部文档链接。
+              <strong>选答与拒答</strong>
+              在 20 道陌生问法上比较 4 种方案。与直接选最相似条目相比，先检索 3 条再由模型选答，业务题选对数从 10/16 增至 12/16，范围外正确拒答从 0/4 增至 3/4。
             </p>
             <p>
-              <strong>会话级多轮记忆</strong
-              >保留客户原始问题并合并后续补充的公司与需求信息；当客户中途改变意图时，立即取消尚未发出的旧答案，避免多条重复回复。
+              <strong>处置策略评测</strong>
+              另用 32 道模拟咨询验证答复、转人工、忽略和停答四类决策。32 道的处置均符合预期。这组测试检查动作选择，不衡量线上问题解决率。
             </p>
             <p>
-              <strong>32 题评测与微信实测</strong
-              >构建 32
-              道模拟咨询评测集，预设答复、转人工、忽略和停答四类策略，逐题核对模型决策
-              32/32 符合预期；并在指定微信会话实测三轮回复、转接提醒与停答。
+              <strong>微信小范围试点</strong>
+              在指定会话验证三轮连续回复、转接提醒和人工接管后停答。涉及重复扣款等问题时，由人工核对订单，助手停止跟进。
             </p>
           </div>
         </section>
 
         <section id="skills">
-          <p class="section-tag">04 · 能力封装与开发者生态</p>
-          <h2>五个 WorkBuddy 公开上架技能</h2>
+          <p class="section-tag">05 · 开发者生态</p>
+          <h2>WorkBuddy 上架的 5 项技能</h2>
           <p class="lead">
-            做客户接入和视频项目时，有些高频问题每周都会碰到。我将模型接入、诊断、剧本评估、视频生成与音视频处理封装为
-            5 项可复用 Skills，以唯元智创名义在 WorkBuddy 公开上架，配套接入教程与操作示例。
+            我把反复出现的模型接入、调用诊断和内容制作需求整理成 5 项技能，以唯元智创名义在 WorkBuddy 公开上架。选择一项，查看用户如何提问、工具如何处理。
           </p>
+          <button class="link proof-link" onclick="skillProof()">查看 Seedance 技能上架截图与使用示例</button>
           <div class="skillgrid">
             <div id="skilllist">
               <button>AI 编程工具接入</button><button>API 调用诊断</button
@@ -441,66 +448,50 @@
           </div>
         </section>
 
-        <section id="growth">
-          <p class="section-tag">05 · 商业化与增长实践</p>
-          <h2>把内容与 AI 工作流做成获客渠道</h2>
-          <p class="lead">
-            除了底层平台与 Agent，我也关注产品如何真正触达客户并产生业务回报——从超算力量的
-            AIGC 获客系统，到面向开发者的内容生态与试用活动。
-          </p>
-          <div class="pair">
-            <div>
-              <h3>开发者生态教程与平台引流</h3>
-              <p>
-                通过个人新媒体账号发布 Codex、WorkBuddy
-                等模型接入教程与工具实测，策划试用活动，累计为 Token 平台引入
-                700 余名 C 端用户。
-              </p>
-              <button class="cover" onclick="note(0)">
-                <img
-                  loading="eager"
-                  src="media/codex.jpg"
-                  alt="Codex 和 CC Switch 接入教程封面"
-                /></button
-              ><button class="link" onclick="note(0)">读接入教程节选</button>
+        <section id="me">
+          <div>
+            <p class="section-tag">06 · 关于我</p>
+            <h2>职业经历与简历</h2>
+          </div>
+          <div>
+            <p>
+              我在四川电影电视学院学数字媒体艺术，从运营短视频账号起步，后来和销售团队一起做获客产品。现在我在深圳负责企业级 AI 平台和创作工具，常用 Codex 做原型，用真实的调用记录和作品验证设计。
+            </p>
+            <div class="cv-links" aria-label="公开简历下载">
+              <a download href="Li-Wenhao-CV.pdf"><span>Agent 与多模态应用</span><small>PDF　↓</small></a>
+              <a download href="Li-Wenhao-Platform.pdf"><span>企业级 AI 平台与商业化</span><small>PDF　↓</small></a>
             </div>
-            <div>
-              <h3>AI 内容生产与业务获客闭环</h3>
+            <details open>
+              <summary><span>2026.04 至今</span>唯元智创　AI 产品经理</summary>
               <p>
-                将选题采集、图文视频生成交给自动化工作流，保留信源核验与人工审核，按多平台数据回流持续迭代。
+                主导企业级大模型 API 网关从 0 到 1 搭建，负责模型接入、权限分组与计费验收，推动国际站美元钱包进入研发联调。主导短剧选本和多模态创作工作台设计，开展企业接待 Agent 的离线评测与微信试点。
               </p>
-              <div class="journal">
-                <strong>约 250 条跨平台内容 · 700+ 用户</strong>
-                <p>
-                  同等产量下，原本需要约一周的跨平台内容制作被压缩至 3
-                  小时以内，同步覆盖公众号、视频号、B 站、小红书与抖音。
-                </p>
-                <button class="link" onclick="note(1)">
-                  读一期 AI 周报的制作记录
-                </button>
-              </div>
-              <div class="journal growth-sub">
-                <strong>超算引流 · 效率 5× / 月均 100–300 线索</strong>
-                <p>
-                  在深圳超算力量主导 AIGC
-                  内容生产与获客产品，打通 AI 文案、混剪、多平台分发与私信留资，推动销售线索持续增长。
-                </p>
-              </div>
-              <a class="link" href="https://www.woshipm.com/ai/6353533.html"
-                >我的产品文章 · 场景与竞品推演 ↗</a
-              >
-            </div>
+            </details>
+            <details>
+              <summary>
+                <span>2024.10 至 2026.03</span>深圳超算力量科技有限公司　AI 媒体产品经理
+              </summary>
+              <p>
+                访谈市场和销售团队，主导「超算引流」从需求定义、评审到上线验收。内容生产效率提升 5 倍以上，月均获取 100 至 300 条意向客户线索。
+              </p>
+            </details>
+            <details>
+              <summary>
+                <span>2024.04 至 2024.10</span
+                >深圳超算力量科技有限公司　新媒体运营
+              </summary>
+              <p>
+                围绕华为液冷超充选址与销售推广，搭建抖音与微信视频号矩阵，制定脚本规范与私信留资跟进流程。矩阵日均曝光环比增长
+                300%，月均获取约 60 条意向线索。
+              </p>
+            </details>
           </div>
         </section>
 
         <section id="archive">
-          <h2>以前的作品</h2>
-          <p>
-            做企业级 AI
-            产品之前，我从账号运营、短视频矩阵和获客工具起步。这里保留了旧站的
-            11 页作品集，第 5、7
-            页以示意图替代含有账号信息的后台截图，最后四页是健身助手 Zero-G。
-          </p>
+          <p class="section-tag">07 · 历史作品</p>
+          <h2>从内容运营到产品设计</h2>
+          <p>早期作品包括多平台内容运营、发布工具和健身助手 Zero-G。账号管理与运营数据仅展示示意流程和汇总结果。</p>
           <div class="strip"></div>
           <div class="links">
             <button class="cta" onclick="view(0)">翻看全部 11 页</button
@@ -523,55 +514,6 @@
             ><button aria-label="下一张" onclick="turn(1)">→</button>
           </div>
         </dialog>
-
-        <section id="me">
-          <h2>关于我</h2>
-          <div>
-            <p>
-              我在四川电影电视学院学数字媒体艺术，职业路径从业务一线一路长成：先做新媒体矩阵摸清获客漏斗，再用
-              AIGC 重构内容与销售线索流程，如今在深圳负责企业级大模型网关与复杂
-              AI Agent 产品。
-            </p>
-            <p>
-              无论做底层计费网关还是多模态 Agent，我都习惯把问题追到最终验收：调用账单能不能跟上游成本逐笔对上，Agent
-              跑完后剪辑师愿不愿意把镜头放进时间线，客户改口时机器人会不会乱回复。
-            </p>
-            <details open>
-              <summary><span>2026.04 至今</span>唯元智创　AI 产品经理</summary>
-              <p>
-                主导企业级大模型 API 网关从 0 到 1
-                搭建，负责开发者接入、分组权限、渠道定价验收与国际站美元钱包方案（所在平台交易规模达亿元级，聚合
-                80+ 在售模型与百家级渠道）。主导多模态创作 Agent（唯元剧创）、剧本评估系统（Script-Forge）与企业客户接待
-                Agent（唯小元）的产品设计及评测验证；将五项高频流程封装为
-                WorkBuddy 技能公开上架，并通过开发者内容为平台引入 700 余名 C
-                端用户。
-              </p>
-            </details>
-            <details>
-              <summary>
-                <span>2024.10 至 2026.03</span>深圳超算力量科技有限公司　AI
-                媒体产品经理
-              </summary>
-              <p>
-                深入市场与销售一线，定位视频制作耗时与私信线索分散瓶颈，主导
-                AIGC 内容营销产品「超算引流」从 PRD
-                定义、评审、灰度到上线验收，打通 AI
-                文案、视频混剪、多平台分发与私信触达。上线后内容生产效率提升 5
-                倍以上，月均获取 100 至 300 条意向客户线索。
-              </p>
-            </details>
-            <details>
-              <summary>
-                <span>2024.04 至 2024.10</span
-                >深圳超算力量科技有限公司　新媒体运营
-              </summary>
-              <p>
-                围绕华为液冷超充选址与销售推广，搭建抖音与微信视频号矩阵，制定脚本规范与私信留资跟进流程。矩阵日均曝光环比增长
-                300%，转化率提升 3 倍，月均获取约 60 条意向线索。
-              </p>
-            </details>
-          </div>
-        </section>
 
         <section id="more">
           <div class="repo">
@@ -622,6 +564,6 @@
       </div>
       <div id="text"></div>
     </dialog>
-    <script src="portfolio.js"></script>
+    <script src="portfolio.js?v=20261230"></script>
   </body>
 </html>

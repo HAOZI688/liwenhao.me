@@ -9,6 +9,21 @@
       "source": "/portfolio-07.png",
       "destination": "/media/07.svg",
       "permanent": false
+    },
+    {
+      "source": "/portfolio-01.png",
+      "destination": "/media/01.svg",
+      "permanent": false
+    },
+    {
+      "source": "/portfolio-06.png",
+      "destination": "/media/06.svg",
+      "permanent": false
+    },
+    {
+      "source": "/media/06.jpg",
+      "destination": "/media/06.svg",
+      "permanent": false
     }
   ]
 }
